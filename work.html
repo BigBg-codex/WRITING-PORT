@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — BIG BG | Web3 Content Writer</title>
+  <meta name="description" content="Proof of work — threads, write-ups and projects by BIG BG for Web3 brands including $SAIGE, $OTI, Claude Punks and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void: #04040A; --deep: #080812; --surface: #0D0D18; --surface2: #12121F; --card: #0F0F1C;
+      --border: rgba(120,60,220,0.18); --border-bright: rgba(150,80,255,0.45);
+      --purple: #7B35E8; --purple-bright: #A855F7; --purple-mid: #9333EA;
+      --red: #DC2626; --red-bright: #EF4444;
+      --text: #E2D9F3; --muted: #6B6080; --muted2: #9B8EC4; --white: #F8F5FF; --green: #22C55E;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Syne", sans-serif; background: var(--void); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+    .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(120,60,220,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(120,60,220,0.04) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; z-index: 0; }
+    .bg-gradient { position: fixed; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 10%, rgba(123,53,232,0.12) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(220,38,38,0.07) 0%, transparent 55%); pointer-events: none; z-index: 0; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 3.5rem; height: 68px; background: rgba(4,4,10,0.92); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: "Orbitron", monospace; font-size: 1.05rem; font-weight: 900; letter-spacing: 0.18em; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 10px var(--purple-bright); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; background: rgba(13,13,24,0.8); border: 1px solid var(--border); padding: 0.3rem 0.4rem; }
+    .nav-link { font-family: "Syne Mono", monospace; font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); text-decoration: none; padding: 0.35rem 0.9rem; transition: color 0.2s, background 0.2s; border-radius: 1px; }
+    .nav-link:hover, .nav-link.active { color: var(--white); background: rgba(123,53,232,0.15); }
+    .nav-link.active { color: var(--purple-bright); }
+    .nav-hire { font-family: "Syne Mono", monospace; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--void); background: var(--purple-bright); border: none; padding: 0.6rem 1.4rem; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+    .nav-hire:hover { background: #C084FC; box-shadow: 0 0 20px rgba(168,85,247,0.5); }
+    footer { position: relative; z-index: 1; background: var(--void); border-top: 1px solid var(--border); padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: "Orbitron", monospace; font-size: 0.95rem; font-weight: 900; letter-spacing: 0.18em; color: var(--purple); }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-link { font-family: "Syne Mono", monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: var(--purple-bright); }
+    .footer-copy { font-family: "Syne Mono", monospace; font-size: 0.58rem; color: var(--muted); }
+    .wa-btn { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; width: 56px; height: 56px; border-radius: 50%; background: #25D366; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; }
+    .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+    .wa-btn svg { width: 28px; height: 28px; fill: white; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(4,4,10,0.94); backdrop-filter: blur(16px); z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border-bright); padding: 3rem; width: 100%; max-width: 500px; position: relative; box-shadow: 0 0 80px rgba(123,53,232,0.25); transform: translateY(16px) scale(0.98); transition: transform 0.3s; }
+    .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+    .modal-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--purple), var(--red-bright)); }
+    .modal-close { position: absolute; top: 1.25rem; right: 1.5rem; font-family: "Syne Mono", monospace; font-size: 0.65rem; color: var(--muted); background: none; border: none; cursor: pointer; transition: color 0.2s; text-transform: uppercase; letter-spacing: 0.1em; }
+    .modal-close:hover { color: var(--red-bright); }
+    .modal-title { font-family: "Orbitron", monospace; font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+    .modal-sub { font-size: 0.83rem; color: var(--muted2); margin-bottom: 2rem; }
+    .modal-contacts { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+    .modal-contact { display: flex; align-items: center; gap: 1.25rem; padding: 1.15rem 1.5rem; background: var(--card); text-decoration: none; transition: background 0.2s; }
+    .modal-contact:hover { background: var(--surface2); }
+    .modal-icon { width: 38px; height: 38px; border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: center; color: var(--purple-bright); flex-shrink: 0; }
+    .modal-icon svg { width: 16px; height: 16px; }
+    .modal-lbl { font-family: "Syne Mono", monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .modal-val { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+    .modal-arrow { margin-left: auto; color: var(--muted); }
+    .sec { position: relative; z-index: 1; padding: 5.5rem 3.5rem; }
+    .sec-inner { max-width: 1300px; margin: 0 auto; }
+    .sec-label { font-family: "Syne Mono", monospace; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--purple-bright); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .sec-label::before { content: "//"; color: var(--red-bright); }
+    .sec-title { font-family: "Orbitron", monospace; font-size: clamp(1.4rem, 2.8vw, 2.1rem); font-weight: 700; color: var(--white); margin-bottom: 3rem; line-height: 1.2; }
+    .sec-title span { background: linear-gradient(135deg, var(--purple-bright), var(--red-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-primary { font-family: "Syne Mono", monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--void); background: linear-gradient(135deg, var(--purple-bright), var(--purple-mid)); padding: 0.9rem 2.2rem; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: box-shadow 0.2s, transform 0.15s; }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(168,85,247,0.5); transform: translateY(-2px); }
+    .btn-ghost { font-family: "Syne Mono", monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); border: 1px solid var(--border); padding: 0.9rem 2rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+    .btn-ghost:hover { border-color: var(--border-bright); color: var(--white); transform: translateY(-2px); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+    @media(max-width:960px){
+      nav{padding:0 1.5rem} .nav-links{display:none}
+      .sec{padding:4rem 1.5rem}
+      footer{padding:1.5rem;flex-direction:column;text-align:center}
+      .footer-links{justify-content:center}
+      .modal-box{padding:2rem;margin:1rem}
+      .wa-btn{bottom:1.5rem;right:1.5rem}
+    }
+
+    .page-hero { position:relative;z-index:1;padding:9rem 3.5rem 4rem;border-bottom:1px solid var(--border); }
+    .page-hero-inner { max-width:1300px;margin:0 auto; }
+    .page-eyebrow { font-family:"Syne Mono",monospace;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--purple-bright);display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s ease forwards 0.1s; }
+    .page-eyebrow::before { content:"//";color:var(--red-bright); }
+    .page-title { font-family:"Orbitron",monospace;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:0.9;color:var(--white);margin-bottom:1rem;opacity:0;animation:fadeUp 0.7s ease forwards 0.2s; }
+    .page-title span { background:linear-gradient(135deg,var(--purple-bright),var(--red-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .page-sub { font-size:1rem;color:var(--muted2);max-width:52ch;line-height:1.8;opacity:0;animation:fadeUp 0.7s ease forwards 0.35s; }
+    /* work grid */
+    .work-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border); }
+    .work-card { background:var(--card);padding:2rem;position:relative;overflow:hidden;transition:background 0.2s; }
+    .work-card:hover { background:var(--surface2); }
+    .work-top-bar { height:2px;background:linear-gradient(to right,var(--purple),var(--red-bright));margin:-2rem -2rem 1.75rem;opacity:0;transition:opacity 0.3s; }
+    .work-card:hover .work-top-bar { opacity:1; }
+    .work-id { font-family:"Syne Mono",monospace;font-size:0.56rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:0.75rem; }
+    .work-badge { display:inline-block;font-family:"Syne Mono",monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.65rem;border:1px solid rgba(239,68,68,0.3);color:var(--red-bright);margin-bottom:1rem; }
+    .work-title { font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:0.6rem;line-height:1.4; }
+    .work-desc { font-size:0.82rem;color:var(--muted);line-height:1.75;margin-bottom:1.1rem; }
+    .work-impact { font-family:"Orbitron",monospace;font-size:0.65rem;color:var(--purple-bright);margin-bottom:1.1rem;padding:0.5rem 0.75rem;background:rgba(123,53,232,0.08);border-left:2px solid var(--purple); }
+    .work-links { display:flex;flex-direction:column;gap:0.35rem; }
+    .work-link { font-family:"Syne Mono",monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted2);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;transition:color 0.2s; }
+    .work-link::before { content:"→";color:var(--purple-bright); }
+    .work-link:hover { color:var(--white); }
+    /* testimonials */
+    .testi-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem; }
+    .testi-card { background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;transition:border-color 0.25s,transform 0.2s; }
+    .testi-card:hover { border-color:var(--border-bright);transform:translateY(-3px); }
+    .testi-top { display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem; }
+    .testi-avatar { width:42px;height:42px;border-radius:50%;background:var(--surface2);border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;font-family:"Orbitron",monospace;font-size:0.65rem;font-weight:700;color:var(--purple-bright);flex-shrink:0; }
+    .testi-name { font-size:0.88rem;font-weight:700;color:var(--white); }
+    .testi-handle { font-family:"Syne Mono",monospace;font-size:0.6rem;color:var(--purple-bright); }
+    .testi-context { font-family:"Syne Mono",monospace;font-size:0.58rem;color:var(--muted);margin-top:0.1rem; }
+    .testi-x { margin-left:auto;color:var(--muted); }
+    .testi-quote { font-family:"Orbitron",monospace;font-size:2.5rem;color:rgba(168,85,247,0.15);line-height:1;margin-bottom:0.5rem; }
+    .testi-text { font-size:0.88rem;line-height:1.8;color:var(--text);font-style:italic; }
+    @media(max-width:960px){
+      .page-hero{padding:7rem 1.5rem 3rem}
+      .work-grid{grid-template-columns:1fr}
+      .testi-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-gradient"></div>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="nav-dot"></div>BIG·BG</a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link ">Home</a>
+    <a href="about.html" class="nav-link ">About</a>
+    <a href="work.html" class="nav-link active">Work</a>
+    <a href="contact.html" class="nav-link ">Contact</a>
+  </div>
+  <button class="nav-hire" onclick="openModal()">Hire Me <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 5h8M5 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Proof of Work</div>
+    <h1 class="page-title">Selected<br><span>Projects</span></h1>
+    <p class="page-sub">Threads, write-ups and brand campaigns for Web3 projects — all with real results and verifiable links.</p>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="sec" style="background:var(--void)">
+  <div class="sec-inner">
+    <div class="sec-label">Projects</div>
+    <h2 class="sec-title reveal">The <span>work</span></h2>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_01</div><div class="work-badge">Claude Punks · NFT</div>
+        <div class="work-title">Thread for Claude Punks NFT</div>
+        <div class="work-desc">Wrote a compelling thread about their NFT project that caught the attention of the founder directly and drove new visitors to explore the project.</div>
+        <div class="work-impact">↑ 800+ Impressions · Founder Recognition</div>
+        <div class="work-links"><a class="work-link" href="https://x.com/BigBg02/status/2051012880338739310?s=20" target="_blank">View Thread on X</a></div>
+      </div>
+      <div class="work-card reveal d1">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_02</div><div class="work-badge">$SAIGE · Web3</div>
+        <div class="work-title">Content Writer for $SAIGE</div>
+        <div class="work-desc">Created a series of engaging threads highlighting the project mission, benefits, and use case — driving organic awareness and community growth.</div>
+        <div class="work-impact">↑ 1K+ Impressions · 2K+ Site Visits</div>
+        <div class="work-links">
+          <a class="work-link" href="https://x.com/BigBg02/status/1993818032284877140?s=20" target="_blank">Thread 1</a>
+          <a class="work-link" href="https://x.com/BigBg02/status/1994774413758054526?s=20" target="_blank">Thread 2</a>
+          <a class="work-link" href="https://x.com/BigBg02/status/1989771814067724496?s=20" target="_blank">Thread 3</a>
+        </div>
+      </div>
+      <div class="work-card reveal d2">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_03</div><div class="work-badge">$OTI · Web3</div>
+        <div class="work-title">Content Writer for $OTI</div>
+        <div class="work-desc">Produced an educational thread breaking down the project for both new and seasoned Web3 audiences — covering use cases and benefits clearly.</div>
+        <div class="work-impact">↑ 900+ Impressions · 2K+ Site Visits</div>
+        <div class="work-links"><a class="work-link" href="https://x.com/BigBg02/status/1984775616244203997?s=20" target="_blank">View Thread on X</a></div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_04</div><div class="work-badge">Lume · Web3</div>
+        <div class="work-title">Educational Thread for Lume</div>
+        <div class="work-desc">Wrote an educational thread explaining what Lume does and why it matters — simplifying their product into content the Web3 community could understand and share.</div>
+        <div class="work-impact">↑ Community Awareness & Engagement</div>
+        <div class="work-links"><span style="font-family:Syne Mono,monospace;font-size:0.62rem;color:var(--muted)">// Link coming soon</span></div>
+      </div>
+      <div class="work-card reveal d1">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_05</div><div class="work-badge">Education · NFT</div>
+        <div class="work-title">What Are NFTs? — Storytelling Thread</div>
+        <div class="work-desc">Combined storytelling and deep research to write a well-detailed educational thread on NFTs — making Web3 concepts accessible to any reader.</div>
+        <div class="work-impact">↑ Mass Education · High Engagement</div>
+        <div class="work-links"><a class="work-link" href="https://x.com/BigBg02/status/2056462358550126701?s=20" target="_blank">View Thread on X</a></div>
+      </div>
+      <div class="work-card reveal d2">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_06</div><div class="work-badge">Education · Blockchain</div>
+        <div class="work-title">Blockchain vs Exchange — Explainer</div>
+        <div class="work-desc">A clear explainer identifying the key differences between a blockchain and a crypto exchange — a common misconception addressed with precision.</div>
+        <div class="work-impact">↑ 1K+ Impressions Generated</div>
+        <div class="work-links"><a class="work-link" href="https://x.com/BigBg02/status/2053212056162050454?s=20" target="_blank">View Thread on X</a></div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-top-bar"></div>
+        <div class="work-id">PROJECT_07</div><div class="work-badge">Education · Trading</div>
+        <div class="work-title">What Is Margin? — Trading Write-up</div>
+        <div class="work-desc">A comprehensive write-up explaining margin trading — what it is, types, how it works, and risk — breaking down complex finance for mass-market readability.</div>
+        <div class="work-impact">↑ 1K+ Impressions Generated</div>
+        <div class="work-links"><a class="work-link" href="https://x.com/BigBg02/status/2047991837047033895?s=20" target="_blank">Read Write-up on X</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="sec-inner">
+    <div class="sec-label">Social Proof</div>
+    <h2 class="sec-title reveal">What the <span>community</span> says</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-top"><div class="testi-avatar">SP</div><div><div class="testi-name">SPIRITUALITY</div><div class="testi-handle">@0xspirituality</div><div class="testi-context">On the Margin Trading thread</div></div><div class="testi-x">✕</div></div>
+        <div class="testi-quote">"</div><div class="testi-text">Nice breakdown — didn't know margin had types. Really eye-opening content, learned something new.</div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-top"><div class="testi-avatar">VL</div><div><div class="testi-name">Valor</div><div class="testi-handle">@v3Valor</div><div class="testi-context">On the Margin Trading thread</div></div><div class="testi-x">✕</div></div>
+        <div class="testi-quote">"</div><div class="testi-text">Nice thread honestly. Straight to the point, well structured and easy to follow. Great work.</div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-top"><div class="testi-avatar">ST</div><div><div class="testi-name">Starlight ✓</div><div class="testi-handle">@web3starlight1</div><div class="testi-context">On the $OTI thread</div></div><div class="testi-x">✕</div></div>
+        <div class="testi-quote">"</div><div class="testi-text">Thanks for sharing this. I'll appreciate more series from you — keep the content coming!</div>
+      </div>
+      <div class="testi-card reveal d3">
+        <div class="testi-top"><div class="testi-avatar">FF</div><div><div class="testi-name">Facaw Flinch ✓</div><div class="testi-handle">@web3flincher</div><div class="testi-context">On the $SAIGE thread</div></div><div class="testi-x">✕</div></div>
+        <div class="testi-quote">"</div><div class="testi-text">The thread was well detailed. Really appreciate the depth — covered everything without being overwhelming.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">BIG·BG</div>
+  <div class="footer-links">
+    <a href="index.html" class="footer-link">Home</a>
+    <a href="about.html" class="footer-link">About</a>
+    <a href="work.html" class="footer-link">Work</a>
+    <a href="contact.html" class="footer-link">Contact</a>
+    <a href="https://x.com/BigBg02" target="_blank" class="footer-link">X / Twitter</a>
+  </div>
+  <div class="footer-copy">© 2026 BIG BG · All rights reserved</div>
+</footer>
+<a class="wa-btn" href="https://wa.me/2348134260556" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<div class="modal-overlay" id="modal" onclick="overlayClose(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">[ ✕ Close ]</button>
+    <div class="modal-title">Let's Work Together</div>
+    <p class="modal-sub">Pick your preferred channel — I respond fast.</p>
+    <div class="modal-contacts">
+      <a class="modal-contact" href="https://wa.me/2348134260556" target="_blank">
+        <div class="modal-icon" style="color:#25D366;border-color:rgba(37,211,102,0.4)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div><div class="modal-lbl">WhatsApp (Fastest)</div><div class="modal-val">+234 081 3426 0556</div></div>
+        <span class="modal-arrow">→</span>
+      </a>
+      <a class="modal-contact" href="https://x.com/BigBg02" target="_blank">
+        <div class="modal-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+        <div><div class="modal-lbl">X / Twitter DM</div><div class="modal-val">@BigBg02</div></div>
+        <span class="modal-arrow">→</span>
+      </a>
+      <a class="modal-contact" href="mailto:okonjidavid075@gmail.com">
+        <div class="modal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="modal-lbl">Email</div><div class="modal-val">okonjidavid075@gmail.com</div></div>
+        <span class="modal-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(){document.getElementById("modal").classList.add("open");document.body.style.overflow="hidden";}
+  function closeModal(){document.getElementById("modal").classList.remove("open");document.body.style.overflow="";}
+  function overlayClose(e){if(e.target===document.getElementById("modal"))closeModal();}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on");});},{threshold:0.08});
+  document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+</script>
+</body></html>
